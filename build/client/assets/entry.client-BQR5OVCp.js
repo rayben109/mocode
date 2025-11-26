@@ -1,0 +1,1 @@
+import{r as o,j as a}from"./jsx-runtime-CAOzMBF_.js";import{r as e}from"./index-CtpBiUJZ.js";import{R as m}from"./browser-lV-rP2Zq.js";import"./components-CFb_aLNP.js";var t,r=e;r.createRoot,t=r.hydrateRoot;o.startTransition(()=>{t(document.getElementById("root"),a.jsx(m,{}))});

@@ -1,0 +1,12 @@
+#:schema node_modules/wrangler/config-schema.json
+name = "codegenius"
+compatibility_flags = ["nodejs_compat"]
+compatibility_date = "2025-03-28"
+pages_build_output_dir = "./build/client"
+send_metrics = false
+
+# KV Namespace for chat storage - use only ONE binding
+[[kv_namespaces]]
+binding = "KV"
+id = "122033e1820a4080a18cd86779d34fb4"
+preview_id = "f56b90fc679842e5ad3a80940af00465"

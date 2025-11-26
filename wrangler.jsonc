@@ -1,0 +1,23 @@
+//wrangler.jsonc
+{
+	"name": "codegenius",
+	"compatibility_date": "2025-03-28",
+	"compatibility_flags": [
+		"nodejs_compat"
+	],
+	"pages_build_output_dir": "./build/client",
+	"send_metrics": false,
+	"kv_namespaces": [
+		{
+			"binding": "CHAT_STORAGE",
+			"id": "cc7ef13bcfe34dd386d9dd9208e86f50",
+			// Optional: preview_id used when running `wrangler dev` for local dev
+			"preview_id": "<ID_OF_PREVIEW_KV_NAMESPACE_FOR_LOCAL_DEVELOPMENT>"
+		},
+		{
+			"binding": "KV",
+			"id": "122033e1820a4080a18cd86779d34fb4",
+			"preview_id": "f56b90fc679842e5ad3a80940af00465"
+		}
+	]
+}

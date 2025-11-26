@@ -1,0 +1,21 @@
+import{r as u,j}from"./jsx-runtime-CAOzMBF_.js";function g(e){var t,r,n="";if(typeof e=="string"||typeof e=="number")n+=e;else if(typeof e=="object")if(Array.isArray(e)){var s=e.length;for(t=0;t<s;t++)e[t]&&(r=g(e[t]))&&(n&&(n+=" "),n+=r)}else for(r in e)e[r]&&(n&&(n+=" "),n+=r);return n}function N(){for(var e,t,r=0,n="",s=arguments.length;r<s;r++)(e=arguments[r])&&(t=g(e))&&(n&&(n+=" "),n+=t);return n}const y=e=>typeof e=="boolean"?`${e}`:e===0?"0":e,h=N,V=(e,t)=>r=>{var n;if(t?.variants==null)return h(e,r?.class,r?.className);const{variants:s,defaultVariants:o}=t,m=Object.keys(s).map(a=>{const l=r?.[a],d=o?.[a];if(l===null)return null;const i=y(l)||y(d);return s[a][i]}),c=r&&Object.entries(r).reduce((a,l)=>{let[d,i]=l;return i===void 0||(a[d]=i),a},{}),b=t==null||(n=t.compoundVariants)===null||n===void 0?void 0:n.reduce((a,l)=>{let{class:d,className:i,...w}=l;return Object.entries(w).every(A=>{let[v,f]=A;return Array.isArray(f)?f.includes({...o,...c}[v]):{...o,...c}[v]===f})?[...a,d,i]:a},[]);return h(e,m,b,r?.class,r?.className)};function C(...e){let t="";for(const r of e)t=k(t,P(r));return t}function P(e){if(typeof e=="string"||typeof e=="number")return e;if(typeof e!="object")return"";if(Array.isArray(e))return C(...e);let t="";for(const r in e)e[r]&&(t=k(t,r));return t}function k(e,t){return t?e?e+" "+t:e+t:e}const B=V("inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-bolt-elements-borderColor disabled:pointer-events-none disabled:opacity-50",{variants:{variant:{default:"bg-bolt-elements-background text-bolt-elements-textPrimary hover:bg-bolt-elements-background-depth-2",destructive:"bg-red-500 text-white hover:bg-red-600",outline:"border border-bolt-elements-borderColor bg-transparent hover:bg-bolt-elements-background-depth-2 hover:text-bolt-elements-textPrimary text-bolt-elements-textPrimary dark:border-bolt-elements-borderColorActive",secondary:"bg-bolt-elements-background-depth-1 text-bolt-elements-textPrimary hover:bg-bolt-elements-background-depth-2",ghost:"hover:bg-bolt-elements-background-depth-1 hover:text-bolt-elements-textPrimary",link:"text-bolt-elements-textPrimary underline-offset-4 hover:underline"},size:{default:"h-9 px-4 py-2",sm:"h-8 rounded-md px-3 text-xs",lg:"h-10 rounded-md px-8",icon:"h-9 w-9"}},defaultVariants:{variant:"default",size:"default"}}),E=u.forwardRef(({className:e,variant:t,size:r,_asChild:n=!1,...s},o)=>j.jsx("button",{className:C(B({variant:t,size:r}),e),ref:o,...s}));E.displayName="Button";/**
+ * @license lucide-react v0.485.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */const L=e=>e.replace(/([a-z0-9])([A-Z])/g,"$1-$2").toLowerCase(),O=e=>e.replace(/^([A-Z])|[\s-_]+(\w)/g,(t,r,n)=>n?n.toUpperCase():r.toLowerCase()),x=e=>{const t=O(e);return t.charAt(0).toUpperCase()+t.slice(1)},p=(...e)=>e.filter((t,r,n)=>!!t&&t.trim()!==""&&n.indexOf(t)===r).join(" ").trim();/**
+ * @license lucide-react v0.485.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */var $={xmlns:"http://www.w3.org/2000/svg",width:24,height:24,viewBox:"0 0 24 24",fill:"none",stroke:"currentColor",strokeWidth:2,strokeLinecap:"round",strokeLinejoin:"round"};/**
+ * @license lucide-react v0.485.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */const R=u.forwardRef(({color:e="currentColor",size:t=24,strokeWidth:r=2,absoluteStrokeWidth:n,className:s="",children:o,iconNode:m,...c},b)=>u.createElement("svg",{ref:b,...$,width:t,height:t,stroke:e,strokeWidth:n?Number(r)*24/Number(t):r,className:p("lucide",s),...c},[...m.map(([a,l])=>u.createElement(a,l)),...Array.isArray(o)?o:[o]]));/**
+ * @license lucide-react v0.485.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */const U=(e,t)=>{const r=u.forwardRef(({className:n,...s},o)=>u.createElement(R,{ref:o,iconNode:t,className:p(`lucide-${L(x(e))}`,`lucide-${e}`,n),...s}));return r.displayName=x(e),r};export{E as B,U as a,N as b,C as c,V as d};
