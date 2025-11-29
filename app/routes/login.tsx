@@ -45,7 +45,7 @@ export function LoginForm({ className, ...props }: React.ComponentPropsWithoutRe
   return (
     <form className={cn('flex flex-col gap-6', className)} onSubmit={handleSubmit} {...props}>
       <div className="flex flex-col items-center gap-2 text-center">
-        <img src="/codegenius.png" alt="CodeGenius AI" className="w-20 h-20" />
+        <img src="/mocode_icon.svg" alt="mocode AI" className="w-20 h-20" />
         <h1 className="text-2xl font-bold text-gray-800">Welcome back</h1>
         <p className="text-balance text-sm text-gray-500">Enter your credentials to access your account</p>
       </div>
@@ -174,12 +174,12 @@ export default function LoginPage() {
           <img
             className="absolute inset-0 h-full w-full object-cover opacity-100"
             src="https://images.unsplash.com/photo-1542831371-29b0f74f9713?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80"
-            alt="CodeGenius AI Dashboard"
+            alt="mocode AI Dashboard"
           />
           <div className="absolute bottom-0 left-0 right-0 p-10 text-center bg-gradient-to-t from-white via-white/70 to-transparent">
             <blockquote className="space-y-2 text-gray-700">
               <p className="text-lg font-medium">
-                "CodeGenius AI has revolutionized how our team writes and reviews code."
+                "mocode AI has revolutionized how our team writes and reviews code."
               </p>
               <footer className="text-sm">No degree. No limits. Just apps.</footer>
             </blockquote>

@@ -84,7 +84,7 @@ export const ChatBox: React.FC<ChatBoxProps> = (props) => {
   return (
     <div
       className={classNames(
-        "relative bg-gradient-to-br from-blue-600/10 via-purple-600/10 to-orange-600/10 backdrop-blur-lg p-4 rounded-2xl border border-gray-600/50 w-full max-w-2xl mx-auto z-prompt shadow-2xl hover:shadow-blue-500/20 transition-all duration-300"
+        "relative bg-gradient-to-br from-blue-200/20 via-purple-200/20 to-orange-200/20 backdrop-blur-lg p-4 rounded-2xl border border-gray-300/50 w-full max-w-2xl mx-auto z-prompt shadow-2xl hover:shadow-blue-500/20 transition-all duration-300"
       )}
     >
       {/* Mouse follow glow effect */}
@@ -191,7 +191,7 @@ export const ChatBox: React.FC<ChatBoxProps> = (props) => {
       </ClientOnly>
 
       {props.selectedElement && (
-        <div className="flex mx-1.5 gap-2 items-center justify-between rounded-lg rounded-b-none border border-b-none border-gray-700 text-white py-1 px-2.5 font-medium text-xs bg-gray-700/50">
+        <div className="flex mx-1.5 gap-2 items-center justify-between rounded-lg rounded-b-none border border-b-none border-gray-300 text-gray-900 py-1 px-2.5 font-medium text-xs bg-gray-100/50">
           <div className="flex gap-2 items-center lowercase">
             <code className="bg-blue-600 rounded px-1.5 py-1 mr-0.5 text-white">
               {props?.selectedElement?.tagName}
@@ -215,7 +215,7 @@ export const ChatBox: React.FC<ChatBoxProps> = (props) => {
         <textarea
           ref={props.textareaRef}
           className={classNames(
-            "w-full pl-4 pt-4 pr-16 outline-none resize-none text-white placeholder-gray-500 bg-transparent text-sm",
+            "w-full pl-4 pt-4 pr-16 outline-none resize-none text-gray-900 placeholder-gray-400 bg-transparent text-sm",
             "transition-all duration-200 rounded-lg",
             "hover:border-blue-500 focus:border-blue-500"
           )}
@@ -313,7 +313,7 @@ export const ChatBox: React.FC<ChatBoxProps> = (props) => {
           <div className="flex gap-2 items-center">
             <IconButton
               title="Attach file"
-              className="transition-all hover:bg-gray-700/50 text-gray-300 hover:text-white"
+              className="transition-all hover:bg-gray-200/50 text-gray-600 hover:text-gray-900"
               onClick={() => props.handleFileUpload()}
             >
               <span className="text-lg font-bold">+</span>
@@ -323,7 +323,7 @@ export const ChatBox: React.FC<ChatBoxProps> = (props) => {
               title="Enhance prompt"
               disabled={props.input.length === 0 || props.enhancingPrompt}
               className={classNames(
-                "transition-all hover:bg-gray-700/50 text-gray-300 hover:text-white",
+                "transition-all hover:bg-gray-200/50 text-gray-600 hover:text-gray-900",
                 props.enhancingPrompt ? "opacity-100" : ""
               )}
               onClick={() => {
@@ -367,8 +367,8 @@ export const ChatBox: React.FC<ChatBoxProps> = (props) => {
               className={classNames(
                 "transition-all flex items-center gap-1 px-2 py-1 rounded-md",
                 props.isModelSettingsCollapsed
-                  ? "bg-blue-600/20 text-blue-400 border border-blue-500/30"
-                  : "bg-gray-700/50 text-gray-400 border border-gray-600/30 hover:bg-gray-600/50"
+                  ? "bg-blue-200/30 text-blue-600 border border-blue-300/50"
+                  : "bg-gray-200/50 text-gray-600 border border-gray-300/50 hover:bg-gray-300/50"
               )}
               onClick={() =>
                 props.setIsModelSettingsCollapsed(

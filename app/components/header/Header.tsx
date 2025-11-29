@@ -1,49 +1,49 @@
 // app/components/header/Header.tsx
-import { useStore } from '@nanostores/react';
-import { ClientOnly } from 'remix-utils/client-only';
-import { chatStore } from '~/lib/stores/chat';
-import { classNames } from '~/utils/classNames';
-import { HeaderActionButtons } from './HeaderActionButtons.client';
-import { ChatDescription } from '~/lib/persistence/ChatDescription.client';
-import { useEffect, useState } from 'react';
-import { Sparkles } from 'lucide-react';
-import { NavUser } from './NavUser';
-import { Link } from '@remix-run/react';
-import { useAuth } from '~/lib/hooks/useAuth';
+import { useStore } from "@nanostores/react"
+import { ClientOnly } from "remix-utils/client-only"
+import { chatStore } from "~/lib/stores/chat"
+import { classNames } from "~/utils/classNames"
+import { HeaderActionButtons } from "./HeaderActionButtons.client"
+import { ChatDescription } from "~/lib/persistence/ChatDescription.client"
+import { useEffect, useState } from "react"
+import { Sparkles } from "lucide-react"
+import { NavUser } from "./NavUser"
+import { Link } from "@remix-run/react"
+import { useAuth } from "~/lib/hooks/useAuth"
 
 export function Header() {
-  const chat = useStore(chatStore);
-  const [scrolled, setScrolled] = useState(false);
-  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
-  const { user, loading } = useAuth();
-  const isAuthenticated = !!user;
+  const chat = useStore(chatStore)
+  const [scrolled, setScrolled] = useState(false)
+  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 })
+  const { user, loading } = useAuth()
+  const isAuthenticated = !!user
 
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 10);
-    };
-    window.addEventListener('scroll', handleScroll);
+      setScrolled(window.scrollY > 10)
+    }
+    window.addEventListener("scroll", handleScroll)
 
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+    return () => window.removeEventListener("scroll", handleScroll)
+  }, [])
 
   useEffect(() => {
     const handleMouseMove = (e: MouseEvent) => {
-      setMousePosition({ x: e.clientX, y: e.clientY });
-    };
-    window.addEventListener('mousemove', handleMouseMove);
+      setMousePosition({ x: e.clientX, y: e.clientY })
+    }
+    window.addEventListener("mousemove", handleMouseMove)
 
-    return () => window.removeEventListener('mousemove', handleMouseMove);
-  }, []);
+    return () => window.removeEventListener("mousemove", handleMouseMove)
+  }, [])
 
   return (
     <header
       className={classNames(
-        'flex items-center px-4 border-b h-[var(--header-height)] backdrop-blur-sm transition-all duration-300 sticky top-0 z-50',
+        "flex items-center px-4 border-b h-[var(--header-height)] backdrop-blur-sm transition-all duration-300 sticky top-0 z-50",
         {
-          'bg-gray-900/80 border-gray-800 shadow-lg': scrolled || chat.started,
-          'bg-transparent border-transparent': !scrolled && !chat.started,
-        },
+          "bg-white/80 border-gray-200 shadow-lg": scrolled || chat.started,
+          "bg-transparent border-transparent": !scrolled && !chat.started,
+        }
       )}
     >
       {/* Mouse follow glow effect */}
@@ -55,7 +55,7 @@ export function Header() {
       />
 
       <div className="flex items-center gap-2 z-logo cursor-pointer group flex-shrink-0">
-        <div className="i-ph:sidebar-simple-duotone text-xl text-gray-400 group-hover:text-white transition-colors" />
+        <div className="i-ph:sidebar-simple-duotone text-xl text-gray-600 group-hover:text-gray-900 transition-colors" />
         <a href="/" className="text-2xl font-semibold flex items-center">
           <span className="brand-gradient text-xl sm:text-2xl font-bold tracking-tight flex items-center gap-1 sm:gap-2">
             <Sparkles className="w-4 h-4 sm:w-5 sm:h-5 text-blue-400 animate-pulse" />
@@ -89,9 +89,10 @@ export function Header() {
             {isAuthenticated ? (
               <NavUser
                 user={{
-                  name: user?.displayName || user?.email?.split('@')[0] || 'User',
-                  email: user?.email || 'user@example.com',
-                  avatar: user?.photoURL || '/avatar-placeholder.png',
+                  name:
+                    user?.displayName || user?.email?.split("@")[0] || "User",
+                  email: user?.email || "user@example.com",
+                  avatar: user?.photoURL || "/avatar-placeholder.png",
                 }}
               />
             ) : (
@@ -144,19 +145,26 @@ export function Header() {
           100% {
             text-shadow:
               0 0 15px rgba(59, 130, 246, 0.6),
-              0 0 30px rgba(147, 51, 234, 0.4),
+              0 0 30px rgba(128, 10, 239, 0.4),
               0 0 45px rgba(59, 130, 246, 0.3);
           }
           50% {
             text-shadow:
               0 0 20px rgba(147, 51, 234, 0.7),
               0 0 35px rgba(59, 130, 246, 0.5),
-              0 0 50px rgba(147, 51, 234, 0.4);
+              0 0 50px rgba(171, 89, 248, 0.4);
           }
         }
 
         .brand-gradient {
-          background: linear-gradient(45deg, #3b82f6, #8b5cf6, #06b6d4, #3b82f6, #8b5cf6);
+          background: linear-gradient(
+            45deg,
+            #3b82f6,
+            #8b5cf6,
+            #06b6d4,
+            #3b82f6,
+            #8b5cf6
+          );
           background-size: 300% 300%;
           background-clip: text;
           -webkit-background-clip: text;
@@ -171,5 +179,5 @@ export function Header() {
         }
       `}</style>
     </header>
-  );
+  )
 }

@@ -84,16 +84,17 @@ export function Layout({ children }: { children: React.ReactNode }) {
         {() => (
           <DndProvider backend={HTML5Backend}>
             {children}
-            {/* Add the debug component here - only shows in development */}
+            {/* Add the debug component here - only shows in development 
             <AuthDebug />
             <CloudflareTest />
+            */}
           </DndProvider>
         )}
       </ClientOnly>
       <ScrollRestoration />
       <Scripts />
     </>
-  );
+  )
 }
 
 export default function App() {

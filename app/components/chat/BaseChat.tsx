@@ -43,6 +43,24 @@ import type { DesignScheme } from "~/types/design-scheme"
 import type { ElementInfo } from "~/components/workbench/Inspector"
 import LlmErrorAlert from "./LLMApiAlert"
 
+import {
+  GridBackground,
+  DotGridBackground,
+  AnimatedGridBackground,
+  HexagonGridBackground,
+  CircuitGridBackground,
+  DiagonalLinesBackground,
+} from "~/components/ui/GridBackground"
+
+import {  
+  FloatingParticles,
+  GradientParticles,
+  GlowingParticles,
+  SparkleParticles,
+  BubbleParticles,
+  PulsingParticles,
+} from "~/components/ui/FloatingParticles"
+
 const TEXTAREA_MIN_HEIGHT = 76
 
 interface BaseChatProps {
@@ -99,7 +117,7 @@ interface BaseChatProps {
 }
 
 // Floating particles component
-function FloatingParticles() {
+/* function FloatingParticles() {
   const [particles, setParticles] = useState<
     Array<{
       id: number
@@ -128,7 +146,7 @@ function FloatingParticles() {
       {particles.map((particle) => (
         <div
           key={particle.id}
-          className="absolute rounded-full bg-blue-400 animate-float"
+          className="absolute rounded-full bg-blue-200 animate-float"
           style={{
             left: `${particle.x}%`,
             top: `${particle.y}%`,
@@ -142,13 +160,13 @@ function FloatingParticles() {
       ))}
     </div>
   )
-}
+} */
 
 // Grid background component
-function GridBackground() {
+/* function GridBackground() {
   return (
     <div className="absolute inset-0 opacity-10">
-      <div className="absolute inset-0 bg-gradient-to-br from-blue-900/10 via-purple-900/10 to-gray-900/10" />
+      <div className="absolute inset-0 bg-gradient-to-br from-blue-100/20 via-purple-100/20 to-gray-100/20" />
       <svg
         className="absolute inset-0 w-full h-full"
         xmlns="http://www.w3.org/2000/svg"
@@ -163,7 +181,7 @@ function GridBackground() {
             <path
               d="M 40 0 L 0 0 0 40"
               fill="none"
-              stroke="rgba(59, 130, 246, 0.05)"
+              stroke="rgba(59, 130, 246, 0.1)"
               strokeWidth="1"
             />
           </pattern>
@@ -172,15 +190,15 @@ function GridBackground() {
       </svg>
     </div>
   )
-}
+} */
 
 // Animated gradient orbs
 function GradientOrbs() {
   return (
     <div className="absolute inset-0 overflow-hidden pointer-events-none">
-      <div className="absolute top-1/4 left-1/4 w-64 h-64 bg-gradient-to-r from-blue-600/20 to-purple-600/20 to-orange-600/20 rounded-full blur-3xl animate-pulse-slow" />
-      <div className="absolute top-3/4 right-1/4 w-48 h-48 bg-gradient-to-r from-purple-600/15 to-orange-600/15 to-blue-600/15 rounded-full blur-3xl animate-pulse-slow animation-delay-2000" />
-      <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-40 h-40 bg-gradient-to-r from-orange-600/15 to-blue-600/15 to-purple-600/15 rounded-full blur-3xl animate-pulse-slow animation-delay-4000" />
+      <div className="absolute top-1/4 left-1/4 w-64 h-64 bg-gradient-to-r from-blue-400/30 to-purple-400/30 to-orange-400/30 rounded-full blur-3xl animate-pulse-slow" />
+      <div className="absolute top-3/4 right-1/4 w-48 h-48 bg-gradient-to-r from-purple-400/25 to-orange-400/25 to-blue-400/25 rounded-full blur-3xl animate-pulse-slow animation-delay-2000" />
+      <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-40 h-40 bg-gradient-to-r from-orange-400/25 to-blue-400/25 to-purple-400/25 rounded-full blur-3xl animate-pulse-slow animation-delay-4000" />
     </div>
   )
 }
@@ -470,14 +488,14 @@ export const BaseChat = React.forwardRef<HTMLDivElement, BaseChatProps>(
         ref={ref}
         className={classNames(
           styles.BaseChat,
-          "relative flex h-full w-full overflow-hidden bg-gray-900"
+          "relative flex h-full w-full overflow-hidden bg-white"
         )}
         data-chat-visible={showChat}
       >
         {/* Background Animations */}
-        <GridBackground />
+        {/* <GridBackground /> */}
         <GradientOrbs />
-        <FloatingParticles />
+        <GlowingParticles />
 
         {/* Mouse follow glow effect */}
         <div
@@ -500,12 +518,13 @@ export const BaseChat = React.forwardRef<HTMLDivElement, BaseChatProps>(
                 id="intro"
                 className="mt-[16vh] max-w-4xl mx-auto text-center px-4 lg:px-0"
               >
-                <h1 className="text-4xl lg:text-7xl font-bold mb-4 animate-fade-in">
-                  Build with {""}
-                  <span className="brand-gradient"> Mocode</span>
+                <h1 className="text-2xl lg:text-5xl font-bold mb-4 animate-fade-in">
+                  What do you want build with {""}
+                  <span className="brand-gradient"> mocode</span>{" "}
+                  <span>today?</span>
                 </h1>
                 <p
-                  className="text-lg lg:text-xl text-gray-400 mb-8 animate-fade-in"
+                  className="text-lg lg:text-xl text-gray-600 mb-8 animate-fade-in"
                   style={{ animationDelay: "0.5s" }}
                 >
                   Create apps and websites by chatting with AI. Powered by
@@ -636,53 +655,6 @@ export const BaseChat = React.forwardRef<HTMLDivElement, BaseChatProps>(
                       />
                     )}
                   </div>
-                  {/* {progressAnnotations && (
-                    <ProgressCompilation data={progressAnnotations} />
-                  )}
-                  <ChatBox
-                    isModelSettingsCollapsed={isModelSettingsCollapsed}
-                    setIsModelSettingsCollapsed={setIsModelSettingsCollapsed}
-                    provider={provider}
-                    setProvider={setProvider}
-                    providerList={
-                      providerList || (PROVIDER_LIST as ProviderInfo[])
-                    }
-                    model={model}
-                    setModel={setModel}
-                    modelList={modelList}
-                    apiKeys={apiKeys}
-                    isModelLoading={isModelLoading}
-                    onApiKeysChange={onApiKeysChange}
-                    uploadedFiles={uploadedFiles}
-                    setUploadedFiles={setUploadedFiles}
-                    imageDataList={imageDataList}
-                    setImageDataList={setImageDataList}
-                    textareaRef={textareaRef}
-                    input={input}
-                    handleInputChange={handleInputChange}
-                    handlePaste={handlePaste}
-                    TEXTAREA_MIN_HEIGHT={TEXTAREA_MIN_HEIGHT}
-                    TEXTAREA_MAX_HEIGHT={TEXTAREA_MAX_HEIGHT}
-                    isStreaming={isStreaming}
-                    handleStop={handleStop}
-                    handleSendMessage={handleSendMessage}
-                    enhancingPrompt={enhancingPrompt}
-                    enhancePrompt={enhancePrompt}
-                    isListening={isListening}
-                    startListening={startListening}
-                    stopListening={stopListening}
-                    chatStarted={chatStarted}
-                    exportChat={exportChat}
-                    qrModalOpen={qrModalOpen}
-                    setQrModalOpen={setQrModalOpen}
-                    handleFileUpload={handleFileUpload}
-                    chatMode={chatMode}
-                    setChatMode={setChatMode}
-                    designScheme={designScheme}
-                    setDesignScheme={setDesignScheme}
-                    selectedElement={selectedElement}
-                    setSelectedElement={setSelectedElement}
-                  /> */}
                 </div>
               </StickToBottom>
             )}
